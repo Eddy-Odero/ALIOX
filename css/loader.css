@@ -15,21 +15,25 @@ body{
   transition:opacity .5s ease;
 }
 body.leaving{opacity:0}
+.load{animation:appear .5s ease both}
+@keyframes appear{from{opacity:0}to{opacity:1}}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-.load{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+/* centred by the page itself (no offsets or transforms), so nothing can shift while the page loads */
+.load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:calc(var(--u)*24)}
 .bot{width:calc(var(--u)*100);height:auto;color:#eee;overflow:visible}
 .ant{animation:ant 1.6s ease-in-out infinite}
-.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.eyes{transform-box:fill-box;transform-origin:center;transition:transform .07s ease-in}
+.look{transform-box:fill-box;transform-origin:center;transition:transform .22s ease-out}
 @keyframes ant{50%{opacity:.25}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 
 .bar{position:relative;width:calc(var(--u)*80);height:1px;margin-top:calc(var(--u)*14);background:rgba(255,255,255,.15)}
 .bar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:#eee;transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
 
-.txt{margin-top:calc(var(--u)*13);font-size:calc(var(--u)*7);letter-spacing:.3em;color:#777;text-align:center;height:calc(var(--u)*30);display:flex;align-items:center;white-space:pre}
+.slot{position:relative;margin-top:calc(var(--u)*13);width:100%;height:calc(var(--u)*30);display:flex;justify-content:center}
+.txt{font-size:calc(var(--u)*7);letter-spacing:.3em;color:#777;text-align:center;height:calc(var(--u)*30);display:flex;align-items:center;white-space:pre}
 /* at 100%: the loading text goes, brackets appear close together and open out, and WELCOME fades in */
-.wel{position:absolute;bottom:0;height:calc(var(--u)*30);display:flex;align-items:center;justify-content:center;white-space:nowrap;
+.wel{position:absolute;top:0;height:calc(var(--u)*30);display:flex;align-items:center;justify-content:center;white-space:nowrap;
   padding:0;font-size:calc(var(--u)*8);letter-spacing:.3em;color:#eee;opacity:0;
   transition:padding 1s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .wel span{opacity:0;transition:opacity .6s .45s;padding-left:.3em}
@@ -41,4 +45,4 @@ body.ready .wel{opacity:1;padding:0 calc(var(--u)*17)}
 body.ready .wel span{opacity:1}
 .txt{transition:opacity .3s}
 
-@media (prefers-reduced-motion:reduce){.ant,.eyes{animation:none}}
+@media (prefers-reduced-motion:reduce){.ant{animation:none}}
