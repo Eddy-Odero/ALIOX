@@ -109,8 +109,9 @@
   }
   function choose(k) {
     if (!DATA[k]) return;
-    sel = k; show(k);
-    spinGoal = spin + wrap(-k * STEP - spin);                         // the shortest way round
+    var prev = sel; sel = k; show(k);
+    if (prev >= 0) spin += 6.28319 * Math.round((-prev * STEP - spin) / 6.28319);   // forget any whole turns made by dragging
+    spinGoal = -k * STEP;                                             // always turns the same way as the helix climbs, so it never swings back to the top
     offGoal = -k * YS;
     cards.forEach(function (c, i) { c.classList.toggle('on', i === k); });
     if (calm) { spin = spinGoal; offY = offGoal; applyCards(); drawRails(); }
@@ -170,7 +171,8 @@
     if (e.key === 'Escape') { if (!document.querySelector('.menu.open')) shut(); }
     else if (/^Arrow(Down|Right|Up|Left)$/.test(e.key) && DATA.length) {
       e.preventDefault();
-      var n = (sel + (/Down|Right/.test(e.key) ? 1 : -1) + DATA.length) % DATA.length;
+      var n = Math.max(0, Math.min(DATA.length - 1, sel + (/Down|Right/.test(e.key) ? 1 : -1)));   // stops at the first and last project
+      if (n === sel) return;
       choose(n); cards[n].focus({ preventScroll: true });
     }
   });
