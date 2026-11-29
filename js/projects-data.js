@@ -40,7 +40,7 @@ window.PROJECTS = [
     description: 'A boutique operating system: a PIN-secured point of sale paired with an e-commerce site, sharing one data layer, with M-Pesa, cash and card payments.',
     image: 'assets/projects/maison-pos.png',
     meta: [['STACK', 'BROWSER POS'], ['TYPE', 'PERSONAL'], ['PAYMENTS', 'M-PESA / CASH / CARD']],
-    links: [['CODE', 'https://github.com/Eddy-Odero']]
+    links: [['LIVE SITE', 'https://tinah-cosmetics.vercel.app/TINAH-website.html'],['CODE', 'https://github.com/Eddy-Odero/point_of_sale']]
   },
   {
     name: 'PROFILE-ENGINE',
@@ -54,6 +54,6 @@ window.PROJECTS = [
     description: 'Plain HTML, CSS and JavaScript. ALIOX, the robot you are talking to, follows your cursor and answers from a small script, with no server and no API key.',
     image: 'assets/projects/ALIOX.png',
     meta: [['STACK', 'HTML / CSS / JAVASCRIPT'], ['3D', 'THREE.JS'], ['BACKEND', 'NONE']],
-    links: []
+    links: [['LIVE SITE', 'https://aliox.vercel.app/'], ['CODE', 'https://github.com/Eddy-Odero/ALIOX']]
   }
 ];
